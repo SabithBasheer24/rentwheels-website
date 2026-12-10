@@ -139,24 +139,68 @@ ul{ list-style:none; }
 .nav-links a:hover{ color: var(--text); }
 
 /* mobile: below 860px, hide the row nav and show the hamburger instead */
-@media (max-width: 860px){
-  .nav-links{
-    display:none;
-    position: fixed; top: 68px; right:0;
+/* ===== MOBILE NAVIGATION ===== */
+
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+
+    position: fixed;
+    top: 68px;
+    right: 0;
+
     width: 65%;
     max-width: 280px;
-    max-height: 50vh;
-    overflow-y: hidden;
-    flex-direction: column; gap: 18px;
-    justify-content: center;
-    background: var(--bg-elev); 
-    border-left: 1px solid var(--border);
-    box-shadow: -12px 12px 24px rgba(0,0,0,0.5);
-    padding: 24px;
-    font-size: 1.05rem; z-index: 49; overflow-x: visible;
+    max-height: calc(100dvh - 68px);
+
+    overflow-y: auto;
+
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 20px;
+
+    padding: 28px 24px;
+
+    /* Transparent glass effect */
+    background: rgba(20, 22, 27, 0.72);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border-left: 1px solid rgba(255,255,255,0.08);
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+
+    box-shadow: -8px 12px 30px rgba(0,0,0,0.15);
+
+    font-size: 1.05rem;
+
+    z-index: 52;
   }
-  .nav-links.open{ display:flex; }
-  .menu-btn{ display:flex; }
+
+  .nav-links.open {
+    display: flex;
+  }
+
+  /* Invisible clickable background */
+  .nav-backdrop {
+    position: fixed;
+    top: 68px;
+    left: 0;
+
+    width: 100%;
+    height: calc(100dvh - 68px);
+
+    background: transparent;
+    border: none;
+
+    z-index: 51;
+    cursor: pointer;
+  }
+
+  .menu-btn {
+    display: flex;
+    position: relative;
+    z-index: 53;
+  }
 }
 
 .hotline{
