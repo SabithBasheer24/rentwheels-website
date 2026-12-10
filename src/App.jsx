@@ -8,6 +8,7 @@ import Booking from "./components/Booking";
 import FAQ from "./components/FAQ";
 import Contact from "./components/Contact";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
+import GoogleReviews from "./components/GoogleReviews";
 import ScrollToTop from "./components/ScrollToTop";
 import { useState } from "react";
 
@@ -24,6 +25,7 @@ export default function App() {
         <Ticker />
         <Fleet onSelectVehicle={setPresetVehicle}/>
         <Services />
+        <GoogleReviews />
         <Booking presetVehicle={presetVehicle} />
         <FAQ />
         <Contact />

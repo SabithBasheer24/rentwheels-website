@@ -207,6 +207,10 @@ export const SERVICES = [
 
 export const FAQS = [
   {
+    q: "Is a security deposit required?"  ,
+    a: "A security deposit of LKR 150,000 is required. Alternatively, customers may provide their motorcycle along with the relevant ownership documents as security, subject to verification and approval. Please contact us for further details."
+  },
+  {
     q: "Can I rent a vehicle without a driver?",
     a: "Yes. Self drive is available across the whole fleet. You need a valid driving licence and the documents and deposit agreed when you book. If you'd rather not drive, a driver can be arranged on the same vehicle.",
   },
