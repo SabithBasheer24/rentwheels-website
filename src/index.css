@@ -701,14 +701,41 @@ ul{ list-style:none; }
 .copyright{ font-size:0.78rem; color:#454952; margin-top:14px; }
 
 /* ===== floating WhatsApp button ===== */
-.floating-whatsapp{
-  position: fixed; bottom: 24px; right: 24px; z-index: 60;
-  width: 56px; height: 56px; border-radius: 50%;
-  background: var(--green); display:flex; align-items:center; justify-content:center;
-  font-size: 1.5rem; box-shadow: 0 6px 20px rgba(37,211,102,0.4);
-  transition: transform .15s ease;
+.floating-whatsapp {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 60;
+
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+
+  background: #25D366;
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-shadow: 0 6px 24px rgba(37, 211, 102, 0.35);
+
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
-.floating-whatsapp:active{ transform: scale(0.92); }
+
+.floating-whatsapp:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+}
+
+.floating-whatsapp:active {
+  transform: scale(0.92);
+}
+
+.floating-whatsapp svg {
+  width: 34px;
+  height: 34px;
+}
 
 /* ===== scroll-to-top button ===== */
 .scroll-top-btn{
@@ -853,5 +880,198 @@ html, body {
   }
   .vehicle-card {
     flex-basis: min(82vw, 320px);
+  }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE POLISH
+   ========================================= */
+
+/* Hero location label stays on one line */
+.hero-eyebrow {
+  flex-wrap: nowrap;
+  white-space: nowrap;
+  gap: 8px;
+}
+
+.hero-eyebrow .bar {
+  flex-shrink: 0;
+}
+
+/* Fleet and booking filters: one horizontal row */
+.fleet-filters,
+.booking-filters {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  white-space: nowrap;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+
+  max-width: 100%;
+  padding: 3px 1px 8px;
+}
+
+.fleet-filters::-webkit-scrollbar,
+.booking-filters::-webkit-scrollbar {
+  display: none;
+}
+
+.fleet-filter,
+.booking-filter {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+/* =========================================
+   REDESIGNED STATUS STRIP
+   ========================================= */
+
+.status-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.status-top,
+.status-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.status-top {
+  justify-content: flex-start;
+}
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #38d97a;
+  font-weight: 700;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  background: #38d97a;
+  border-radius: 50%;
+  box-shadow: 0 0 9px rgba(56, 217, 122, 0.5);
+}
+
+.status-time {
+  color: var(--text-muted);
+}
+
+.status-location {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  white-space: nowrap;
+}
+
+.status-phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  margin-left: auto;
+  padding: 9px 12px;
+
+  border: 1px solid var(--border);
+  border-radius: 9px;
+
+  color: var(--blue-light);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+
+  transition: 0.2s ease;
+}
+
+.status-phone:hover {
+  background: rgba(47, 107, 255, 0.1);
+  border-color: var(--blue-light);
+}
+
+.status-phone > span:first-child {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.phone-arrow {
+  font-size: 0.85rem;
+}
+
+/* Mobile adjustments */
+@media (max-width: 600px) {
+  .hero-eyebrow {
+    font-size: 0.59rem;
+    letter-spacing: 0.075em;
+    gap: 7px;
+  }
+
+  .hero {
+    padding-top: 34px;
+  }
+
+  .status-strip {
+    padding: 14px 20px;
+    gap: 12px;
+  }
+
+  .status-bottom {
+    gap: 8px;
+  }
+
+  .status-location {
+    font-size: 0.65rem;
+    letter-spacing: -0.03em;
+  }
+
+  .status-phone {
+    padding: 8px 9px;
+    font-size: 0.68rem;
+    gap: 5px;
+  }
+
+  .status-phone > span:first-child {
+    display: none;
+  }
+
+  .fleet-filters,
+  .booking-filters {
+    margin-top: 20px;
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-eyebrow {
+    font-size: 0.52rem;
+    letter-spacing: 0.045em;
+  }
+
+  .status-location {
+    font-size: 0.59rem;
+  }
+
+  .status-phone {
+    font-size: 0.62rem;
+    padding: 7px;
   }
 }

@@ -4,7 +4,8 @@ export default function Hero() {
   return (
     <section id="home" className="hero">
       <p className="eyebrow">
-        <span className="bar"></span> KURUNEGALA &nbsp;/&nbsp; OPEN 24 HOURS &nbsp;/&nbsp; ISLAND-WIDE
+        <span className="bar"></span> 
+        <span>KURUNEGALA / OPEN 24 HOURS / ISLAND-WIDE</span>
       </p>
       <h1 className="headline">
         KEYS IN
